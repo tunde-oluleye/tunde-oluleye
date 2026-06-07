@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tunde Oluleye — AI Solutions Architect</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a0f;
+      --bg2: #111118;
+      --bg3: #18181f;
+      --border: rgba(255,255,255,0.08);
+      --accent: #6c63ff;
+      --accent2: #a78bfa;
+      --text: #f0f0f5;
+      --muted: #8888a0;
+      --card-bg: #14141c;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.25rem 5%;
+      background: rgba(10,10,15,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-weight: 800; font-size: 1.1rem; letter-spacing: -0.02em;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--accent2); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none; font-size: 0.9rem;
+      font-weight: 500; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta {
+      background: var(--accent); color: #fff;
+      padding: 0.5rem 1.2rem; border-radius: 6px;
+      font-size: 0.875rem; font-weight: 600;
+      text-decoration: none; transition: opacity 0.2s;
+    }
+    .nav-cta:hover { opacity: 0.85; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 8rem 5% 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: -30%; left: 50%; transform: translateX(-50%);
+      width: 800px; height: 800px;
+      background: radial-gradient(circle, rgba(108,99,255,0.15) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(108,99,255,0.12); border: 1px solid rgba(108,99,255,0.3);
+      color: var(--accent2); font-size: 0.8rem; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 0.35rem 0.9rem; border-radius: 100px;
+      margin-bottom: 1.75rem; width: fit-content;
+    }
+    .hero-tag::before { content: '●'; font-size: 0.6rem; }
+    .hero h1 {
+      font-size: clamp(2.8rem, 6vw, 5.5rem);
+      font-weight: 900; line-height: 1.05;
+      letter-spacing: -0.03em;
+      max-width: 14ch;
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 .highlight {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-sub {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: var(--muted); max-width: 52ch;
+      margin-bottom: 2.5rem; line-height: 1.7;
+    }
+    .hero-sub strong { color: var(--text); font-weight: 600; }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--accent); color: #fff;
+      padding: 0.85rem 1.8rem; border-radius: 8px;
+      font-weight: 700; font-size: 0.95rem;
+      text-decoration: none; transition: transform 0.2s, opacity 0.2s;
+      display: inline-flex; align-items: center; gap: 0.5rem;
+    }
+    .btn-primary:hover { transform: translateY(-2px); opacity: 0.9; }
+    .btn-ghost {
+      border: 1px solid var(--border); color: var(--text);
+      padding: 0.85rem 1.8rem; border-radius: 8px;
+      font-weight: 600; font-size: 0.95rem;
+      text-decoration: none; transition: border-color 0.2s, background 0.2s;
+      display: inline-flex; align-items: center; gap: 0.5rem;
+    }
+    .btn-ghost:hover { border-color: var(--accent2); background: rgba(108,99,255,0.06); }
+    .hero-chips {
+      display: flex; flex-wrap: wrap; gap: 0.6rem;
+      margin-top: 3.5rem;
+    }
+    .chip {
+      font-size: 0.78rem; font-weight: 500;
+      color: var(--muted); background: var(--bg3);
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.85rem; border-radius: 100px;
+    }
+
+    /* ── SECTION SHELL ── */
+    section { padding: 6rem 5%; }
+    .section-label {
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--accent2);
+      margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 800; letter-spacing: -0.025em;
+      margin-bottom: 1rem; line-height: 1.15;
+    }
+    .section-sub {
+      color: var(--muted); font-size: 1.05rem;
+      max-width: 55ch; line-height: 1.7;
+      margin-bottom: 3.5rem;
+    }
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 0;
+    }
+
+    /* ── ABOUT ── */
+    #about { background: var(--bg2); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: start;
+    }
+    .about-text p {
+      color: var(--muted); line-height: 1.8; margin-bottom: 1.25rem;
+      font-size: 1rem;
+    }
+    .about-text p strong { color: var(--text); }
+    .about-text p:first-child {
+      font-size: 1.2rem; color: var(--text); font-weight: 500; line-height: 1.7;
+    }
+    .about-stats {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+    .stat-card {
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.5rem;
+    }
+    .stat-num {
+      font-size: 2.2rem; font-weight: 900; letter-spacing: -0.03em;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .stat-label { color: var(--muted); font-size: 0.85rem; margin-top: 0.25rem; }
+    .skill-list {
+      margin-top: 1.5rem;
+      display: flex; flex-direction: column; gap: 0.75rem;
+    }
+    .skill-item { display: flex; flex-direction: column; gap: 0.3rem; }
+    .skill-row { display: flex; justify-content: space-between; align-items: center; }
+    .skill-name { font-size: 0.85rem; color: var(--text); font-weight: 500; }
+    .skill-pct { font-size: 0.8rem; color: var(--accent2); font-weight: 600; }
+    .skill-bar { height: 4px; background: var(--border); border-radius: 100px; overflow: hidden; }
+    .skill-fill { height: 100%; border-radius: 100px; background: linear-gradient(90deg, var(--accent), var(--accent2)); }
+
+    /* ── PORTFOLIO ── */
+    #portfolio { background: var(--bg); }
+    .portfolio-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+    .portfolio-card {
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: 16px; overflow: hidden;
+      transition: transform 0.25s, border-color 0.25s;
+      cursor: pointer;
+    }
+    .portfolio-card:hover { transform: translateY(-4px); border-color: rgba(108,99,255,0.4); }
+    .card-thumb {
+      height: 180px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem; position: relative; overflow: hidden;
+    }
+    .card-thumb::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent 40%, var(--card-bg) 100%);
+    }
+    .thumb-1 { background: linear-gradient(135deg, #1a1040 0%, #2d1b69 100%); }
+    .thumb-2 { background: linear-gradient(135deg, #0d2137 0%, #0f4c81 100%); }
+    .thumb-3 { background: linear-gradient(135deg, #1a2e1a 0%, #1f5c3a 100%); }
+    .card-body { padding: 1.5rem; }
+    .card-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.85rem; }
+    .card-tag {
+      font-size: 0.7rem; font-weight: 600; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--accent2);
+      background: rgba(108,99,255,0.1); border: 1px solid rgba(108,99,255,0.2);
+      padding: 0.2rem 0.55rem; border-radius: 4px;
+    }
+    .card-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.6rem; line-height: 1.3; }
+    .card-desc { color: var(--muted); font-size: 0.875rem; line-height: 1.65; }
+    .card-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 1.5rem; border-top: 1px solid var(--border);
+    }
+    .card-status {
+      font-size: 0.75rem; font-weight: 600; color: var(--muted);
+      display: flex; align-items: center; gap: 0.4rem;
+    }
+    .card-status.wip { color: #f59e0b; }
+    .card-status.wip::before { content: '◉'; }
+    .card-status.placeholder { color: var(--muted); }
+    .card-status.placeholder::before { content: '○'; }
+    .card-link {
+      font-size: 0.8rem; font-weight: 600; color: var(--accent2);
+      text-decoration: none; display: flex; align-items: center; gap: 0.3rem;
+    }
+    .card-link:hover { color: var(--text); }
+
+    /* ── BLOG ── */
+    #blog { background: var(--bg2); }
+    .blog-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .blog-card {
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: 16px; padding: 1.75rem;
+      transition: transform 0.25s, border-color 0.25s;
+      display: flex; flex-direction: column; gap: 0.85rem;
+    }
+    .blog-card:hover { transform: translateY(-3px); border-color: rgba(108,99,255,0.35); }
+    .blog-meta {
+      display: flex; align-items: center; gap: 0.75rem;
+      font-size: 0.78rem; color: var(--muted);
+    }
+    .blog-meta .dot { color: var(--border); }
+    .blog-category {
+      font-size: 0.7rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.07em; color: var(--accent2);
+    }
+    .blog-title {
+      font-size: 1.05rem; font-weight: 700; line-height: 1.35;
+      color: var(--text);
+    }
+    .blog-excerpt { font-size: 0.875rem; color: var(--muted); line-height: 1.65; }
+    .blog-read {
+      font-size: 0.82rem; font-weight: 600; color: var(--accent2);
+      text-decoration: none; margin-top: auto;
+      display: flex; align-items: center; gap: 0.3rem;
+    }
+    .blog-read:hover { color: var(--text); }
+
+    /* ── CONTACT STRIP ── */
+    #contact {
+      background: var(--bg3);
+      border-top: 1px solid var(--border);
+      padding: 5rem 5%;
+      text-align: center;
+    }
+    #contact h2 {
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 800; letter-spacing: -0.025em;
+      margin-bottom: 0.75rem;
+    }
+    #contact p { color: var(--muted); max-width: 45ch; margin: 0 auto 2.5rem; line-height: 1.7; }
+    .contact-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--bg); border-top: 1px solid var(--border);
+      padding: 2rem 5%;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-copy { font-size: 0.8rem; color: var(--muted); }
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a { font-size: 0.8rem; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--text); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 5%; }
+      .nav-links { display: none; }
+      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .about-stats { grid-template-columns: 1fr 1fr; }
+      .portfolio-grid, .blog-grid { grid-template-columns: 1fr; }
+    }
+  
+    /* ── BLOG EXPAND ── */
+    .blog-card { cursor: pointer; }
+    .blog-full {
+      display: none; margin-top: 0.75rem;
+      font-size: 0.875rem; color: var(--muted); line-height: 1.75;
+      border-top: 1px solid var(--border); padding-top: 0.9rem;
+    }
+    .blog-full.open { display: block; }
+    .blog-full p { margin-bottom: 0.75rem; }
+    .blog-full ul { padding-left: 1.25rem; margin-bottom: 0.75rem; }
+    .blog-full ul li { margin-bottom: 0.35rem; }
+    .blog-full code {
+      background: var(--bg3); color: var(--accent2);
+      padding: 0.1em 0.35em; border-radius: 3px; font-size: 0.82em;
+    }
+    .blog-toggle {
+      font-size: 0.82rem; font-weight: 600; color: var(--accent2);
+      margin-top: auto; display: flex; align-items: center; gap: 0.3rem;
+      background: none; border: none; cursor: pointer; padding: 0;
+    }
+    .blog-toggle:hover { color: var(--text); }
+
+    /* ── DIAGRAM MODAL ── */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0; z-index: 1000;
+      background: rgba(0,0,0,0.85); backdrop-filter: blur(6px);
+      align-items: center; justify-content: center; padding: 2rem;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-box {
+      background: var(--bg3); border: 1px solid var(--border);
+      border-radius: 16px; max-width: 900px; width: 100%;
+      max-height: 90vh; overflow-y: auto;
+      padding: 2rem; position: relative;
+    }
+    .modal-header {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      margin-bottom: 1.5rem;
+    }
+    .modal-title { font-size: 1.1rem; font-weight: 700; }
+    .modal-subtitle { font-size: 0.85rem; color: var(--muted); margin-top: 0.25rem; }
+    .modal-close {
+      background: none; border: none; color: var(--muted);
+      font-size: 1.4rem; cursor: pointer; line-height: 1;
+      padding: 0.25rem; transition: color 0.2s;
+    }
+    .modal-close:hover { color: var(--text); }
+    .mermaid {
+      background: var(--bg2); border-radius: 10px;
+      padding: 1.5rem; overflow-x: auto;
+    }
+    .mermaid svg { max-width: 100%; height: auto; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Tunde<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#blog">Writing</a></li>
+  </ul>
+  <a href="https://www.linkedin.com/in/tunde-oluleye/" target="_blank" class="nav-cta">Connect on LinkedIn →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-tag">AI Solutions Architect · DC/MD/VA</div>
+  <h1>AI doesn't fail because of bad <span class="highlight">models.</span></h1>
+  <p class="hero-sub">
+    It fails because of <strong>bad data</strong>. After 13+ years engineering enterprise data infrastructure
+    in financial services, I design the systems, governance frameworks, and integration layers
+    that make AI actually work at scale.
+  </p>
+  <div class="hero-actions">
+    <a href="#portfolio" class="btn-primary">View Architecture Work ↓</a>
+    <a href="https://www.linkedin.com/in/tunde-oluleye/" target="_blank" class="btn-ghost">LinkedIn Profile →</a>
+  </div>
+  <div class="hero-chips">
+    <span class="chip">RAG Pipelines</span>
+    <span class="chip">Agentic Workflows</span>
+    <span class="chip">AI Governance</span>
+    <span class="chip">Azure · Databricks · Fabric</span>
+    <span class="chip">Enterprise Data Architecture</span>
+    <span class="chip">Financial Services</span>
+    <span class="chip">Federal / Beltway</span>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="section-label">Background</p>
+  <h2 class="section-title">The bridge between legacy systems and AI.</h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>
+        I'm a strategic AI architect with a rare combination of technical depth and enterprise experience.
+        I don't just know how AI works — I know <strong>where data breaks</strong>, which means I know
+        how to design AI systems that don't.
+      </p>
+      <p>
+        My foundation is 13+ years of data engineering in financial services at Wells Fargo,
+        where I architected platforms supporting multi-billion-dollar commercial lending and real estate portfolios.
+        I've designed data lakes, defined integration architecture, led cloud modernization strategy,
+        and served as the technical bridge between credit risk strategy and engineering execution.
+      </p>
+      <p>
+        Today, I focus on <strong>AI architecture</strong> — designing RAG pipelines, agentic workflows,
+        AI governance frameworks, and the data infrastructure that makes enterprise AI reliable.
+        I specialize in helping organizations operating in complex, regulated environments
+        integrate AI without ignoring the data quality problems that will sink it.
+      </p>
+      <p>
+        MBA, University of Illinois (Managerial Economics) · Databricks Certified Data Engineer ·
+        AWS Solutions Architect · Databricks Generative AI Fundamentals
+      </p>
+    </div>
+    <div>
+      <div class="about-stats">
+        <div class="stat-card">
+          <div class="stat-num">13+</div>
+          <div class="stat-label">Years in enterprise data engineering</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">$B+</div>
+          <div class="stat-label">Assets under management on platforms I've built</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">3</div>
+          <div class="stat-label">Cloud & data certifications</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">VP</div>
+          <div class="stat-label">Current seniority · Wells Fargo</div>
+        </div>
+      </div>
+      <div class="skill-list">
+        <div class="skill-item">
+          <div class="skill-row"><span class="skill-name">AI Architecture & Governance</span><span class="skill-pct">Expert</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-row"><span class="skill-name">Azure · Databricks · Microsoft Fabric</span><span class="skill-pct">Expert</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:95%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-row"><span class="skill-name">RAG Pipelines & Agentic Workflows</span><span class="skill-pct">Advanced</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:78%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-row"><span class="skill-name">Enterprise Data Strategy</span><span class="skill-pct">Expert</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:92%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-row"><span class="skill-name">Apache Spark · Python · SQL</span><span class="skill-pct">Expert</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:93%"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <p class="section-label">Architecture Portfolio</p>
+  <h2 class="section-title">Systems I've designed.</h2>
+  <p class="section-sub">
+    End-to-end architecture diagrams and case studies. Each project shows the data flows,
+    infrastructure decisions, and trade-offs behind real enterprise systems.
+  </p>
+  <div class="portfolio-grid">
+
+    <div class="portfolio-card">
+      <div class="card-thumb thumb-1" style="font-size:2.5rem;">🏧</div>
+      <div class="card-body">
+        <div class="card-tags">
+          <span class="card-tag">SQL Server</span>
+          <span class="card-tag">In-Memory OLTP</span>
+          <span class="card-tag">Partitioning</span>
+          <span class="card-tag">Real-Time</span>
+        </div>
+        <div class="card-title">CamGuardDB — ATM Network Surveillance Platform</div>
+        <div class="card-desc">
+          End-to-end database architecture for a real-time ATM monitoring system. Tracks live transactions,
+          ATM health, cash levels, and security alerts across a distributed network — with a dual-schema
+          design separating operational writes from analytics reads.
+        </div>
+      </div>
+      <div class="card-footer">
+        <span class="card-status wip">Consulting project</span>
+        <a href="#" class="card-link" onclick="openModal('modal-system'); return false;">View Architecture →</a>
+      </div>
+    </div>
+
+    <div class="portfolio-card">
+      <div class="card-thumb thumb-3" style="font-size:1.8rem;">&#127968; &#128663;</div>
+      <div class="card-body">
+        <div class="card-tags">
+          <span class="card-tag">Python</span>
+          <span class="card-tag">NLP</span>
+          <span class="card-tag">SmartyStreets API</span>
+          <span class="card-tag">SQL Server</span>
+        </div>
+        <div class="card-title">Collateral Description Parser</div>
+        <div class="card-desc">
+          NLP pipeline that transforms raw, unstructured collateral descriptions from a commercial
+          lending system into clean structured data — extracting verified addresses for real estate
+          and year/make/model/VIN for vehicles. Multi-stage text normalization with external
+          address validation via SmartyStreets API.
+        </div>
+      </div>
+      <div class="card-footer">
+        <span class="card-status wip">Consulting project</span>
+        <a href="#" class="card-link" onclick="openModal('modal-collateral'); return false;">View Pipeline &#8594;</a>
+      </div>
+    </div>
+
+    <div class="portfolio-card">
+      <div class="card-thumb thumb-1">&#128640;</div>
+      <div class="card-body">
+        <div class="card-tags">
+          <span class="card-tag">RAG</span>
+          <span class="card-tag">Agentic Workflows</span>
+          <span class="card-tag">Azure AI</span>
+        </div>
+        <div class="card-title">Enterprise RAG Pipeline — Coming Soon</div>
+        <div class="card-desc">
+          End-to-end architecture for a retrieval-augmented generation system built on Azure AI
+          and Databricks. Covers chunking strategy, vector store design, retrieval tuning,
+          and AI governance guardrails for regulated environments.
+        </div>
+      </div>
+      <div class="card-footer">
+        <span class="card-status placeholder">In development</span>
+        <a href="#" class="card-link" style="opacity:0.4; pointer-events:none;">View diagram &#8594;</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- BLOG -->
+<section id="blog">
+  <p class="section-label">Writing</p>
+  <h2 class="section-title">Thinking out loud on data & AI.</h2>
+  <p class="section-sub">
+    Technical writing on Apache Spark, data architecture, and the practical realities of
+    building AI systems in regulated enterprise environments.
+  </p>
+  <div class="blog-grid">
+
+    <div class="blog-card" onclick="togglePost(this)">
+      <div class="blog-meta">
+        <span class="blog-category">Apache Spark</span>
+        <span class="dot">·</span>
+        <span>4 months ago</span>
+      </div>
+      <div class="blog-title">PySpark UDFs Are Killing Your Performance — Here's the Fix</div>
+      <div class="blog-excerpt">PySpark UDFs run row-by-row and bypass Spark's memory optimizations. The best solution isn't Arrow UDFs — it's Scala, and you can access it from PySpark.</div>
+      <div class="blog-full">
+        <p>I'm a card-carrying member of the "Life is short, use Python" camp — until the task you're working on requires a User Defined Function in Spark.</p>
+        <p>PySpark UDFs run row-by-row, which is disastrous for high-volume workflows. Here's what happens under the hood:</p>
+        <ul>
+          <li>The Spark driver serializes the function and sends it to workers</li>
+          <li>Spark spins up a Python process and sends data to it</li>
+          <li>Python returns the result — one row at a time</li>
+          <li>Spark can't apply its usual memory optimizations, including garbage collection enhancements</li>
+        </ul>
+        <p>Python Arrow UDFs offer some performance improvement, but the best option by far is a <strong>Scala UDF</strong>. Scala retains most of the performance benefits you'd get from a standard SQL function.</p>
+        <p>Even better: you can create a Scala UDF and access it from PySpark — so life can continue to be simple.</p>
+      </div>
+      <button class="blog-toggle">Read more ↓</button>
+    </div>
+
+    <div class="blog-card" onclick="togglePost(this)">
+      <div class="blog-meta">
+        <span class="blog-category">Delta Lake</span>
+        <span class="dot">·</span>
+        <span>6 months ago</span>
+      </div>
+      <div class="blog-title">When Spark Schema Evolution Meets the Delta Merge API</div>
+      <div class="blog-excerpt">Instead of manually syncing schemas, let the pipeline handle it dynamically. A practical design using Delta 2.2 and Spark 3.4.</div>
+      <div class="blog-full">
+        <p>I recently faced this challenge — and succeeded. The goal was efficiency: faster transaction processing and lower storage costs.</p>
+        <p>Instead of manually syncing schemas, I let the pipeline handle it dynamically:</p>
+        <ul>
+          <li>Check the target Delta table for any columns missing from the source DataFrame</li>
+          <li>Using a type dictionary (<code>Spark types → SQL types</code>), create those missing columns via standard DDL</li>
+          <li>Once both schemas align, use the Delta Merge API with <code>merge all *</code> to insert new records and update existing ones, leveraging pre-defined match keys</li>
+        </ul>
+        <p>This approach eliminates manual schema maintenance, handles drift automatically, and keeps the merge operation clean and auditable.</p>
+        <p><strong>Tech Stack:</strong> Spark 3.4 · Delta 2.2</p>
+      </div>
+      <button class="blog-toggle">Read more ↓</button>
+    </div>
+
+    <div class="blog-card" onclick="togglePost(this)">
+      <div class="blog-meta">
+        <span class="blog-category">Spark Performance</span>
+        <span class="dot">·</span>
+        <span>7 months ago</span>
+      </div>
+      <div class="blog-title">Shuffles: Why They Slow Everything Down and How to Manage Them</div>
+      <div class="blog-excerpt">Shuffles are necessary but expensive. Network transfer, serialization overhead, disk spill — here's how to keep them under control.</div>
+      <div class="blog-full">
+        <p>In Apache Spark, a shuffle is a key transformation that enables communication between worker nodes. It's triggered by operations like joins, aggregations, and distinct. The goal: keep shuffles to a minimum.</p>
+        <p>Here's why they're expensive:</p>
+        <ul>
+          <li>Shuffles involve network data transfer between executors</li>
+          <li>Each step requires serialization and deserialization, adding overhead</li>
+          <li>Risk of data spilling to disk, leading to expensive I/O</li>
+          <li>Excessive memory pressure causes GC overhead, slowing tasks or causing failures</li>
+        </ul>
+        <p><strong>Tips to manage shuffles:</strong></p>
+        <ul>
+          <li>Use narrow transformations — they operate locally on each worker's data</li>
+          <li>Filter early, before wide transformations</li>
+          <li>Ensure DataFrames are well-partitioned and join key column types are aligned</li>
+          <li>Verify Adaptive Query Execution (AQE) is enabled with coalesce partitions and skew join optimization</li>
+          <li>Tune <code>spark.sql.shuffle.partitions</code>: 100–200 for small datasets, 200–1000 for medium, 1000+ for large; a good rule of thumb is 2–3x your cluster core count</li>
+        </ul>
+      </div>
+      <button class="blog-toggle">Read more ↓</button>
+    </div>
+
+    <div class="blog-card" onclick="togglePost(this)">
+      <div class="blog-meta">
+        <span class="blog-category">Spark Architecture</span>
+        <span class="dot">·</span>
+        <span>8 months ago</span>
+      </div>
+      <div class="blog-title">Understanding Spark Architecture: Simpler Than It Looks</div>
+      <div class="blog-excerpt">Apache Spark's design is both simple and effective. One driver, multiple workers, lazy evaluation — here's how it all fits together.</div>
+      <div class="blog-full">
+        <p>Spark looks complex at first glance, but its architecture is surprisingly straightforward. Everything runs on a cluster — whether you choose Standalone, YARN, or Kubernetes, the behavior stays consistent.</p>
+        <ul>
+          <li>A cluster includes one <strong>driver node</strong> and multiple <strong>worker nodes</strong></li>
+          <li>The driver holds the Spark context, schedules jobs, and splits them into tasks</li>
+          <li>Workers host executors, which run those tasks in JVM threads — in memory (preferred) or on disk (only when necessary)</li>
+        </ul>
+        <p>A defining feature of Spark is <strong>lazy evaluation</strong>. Transformations don't execute right away — they only run when you trigger an action (<code>collect</code>, <code>count</code>, <code>save</code>, etc.). This design improves efficiency but requires care: avoid unnecessary actions beyond essential I/O.</p>
+        <p>The general data flow: <code>Acquire Data → Create RDD → Transformations → Shuffle → Action</code></p>
+        <p>Clear understanding of this flow is critical to building efficient and reliable Spark pipelines.</p>
+      </div>
+      <button class="blog-toggle">Read more ↓</button>
+    </div>
+
+    <div class="blog-card" onclick="togglePost(this)">
+      <div class="blog-meta">
+        <span class="blog-category">Generative AI</span>
+        <span class="dot">·</span>
+        <span>1 year ago</span>
+      </div>
+      <div class="blog-title">What I Learned from the Databricks Generative AI Fundamentals Badge</div>
+      <div class="blog-excerpt">Two hours, no fluff. Key takeaways on chained LLM workflows and RAG — caching logic for GenAI, structured like a Redis-style lookup before fallback.</div>
+      <div class="blog-full">
+        <p>Earned the Databricks Generative AI badge this week. Two hours of video, no fluff — just architecture-level insights.</p>
+        <p><strong>Top 2 takeaways:</strong></p>
+        <p><strong>1. Chained LLM workflows.</strong> Multiple fine-tuned models handle different tasks in sequence — one model summarizes, another performs sentiment analysis, another executes the task. All linked through a chain mechanism. Efficient. Modular. Scalable.</p>
+        <p><strong>2. Retrieval Augmented Generation (RAG).</strong> Structured like a pipeline: query a vector DB → if not found, fetch from the web → combine results with the original prompt → send to the LLM. It's essentially caching logic for GenAI — a Redis-style lookup before fallback to a full query.</p>
+        <p>If you're curious about LLMs, this badge is a solid entry point.</p>
+      </div>
+      <button class="blog-toggle">Read more ↓</button>
+    </div>
+
+    <div class="blog-card" onclick="togglePost(this)">
+      <div class="blog-meta">
+        <span class="blog-category">Data Ops</span>
+        <span class="dot">·</span>
+        <span>1 year ago</span>
+      </div>
+      <div class="blog-title">The Pipeline Health Score: A Credit Score for Your Data Pipeline</div>
+      <div class="blog-excerpt">Stakeholders need more than job status notifications. A daily 0–100 health score surfaces data quality issues before they become business problems.</div>
+      <div class="blog-full">
+        <p>In every environment, stakeholders need more than just job status notifications — they need to know their data is processed correctly for their apps. Usually, we add people to job notification lists or send summaries, but that doesn't quite cut it.</p>
+        <p>Here's a better idea: the <strong>Pipeline Health Score</strong>. Think of it like a credit score for your data pipeline. It automates data checks and gives you a daily score from 0–100, showing up right in your UI.</p>
+        <p>This approach:</p>
+        <ul>
+          <li>Directly tackles stakeholder concerns without requiring them to read logs</li>
+          <li>Boosts confidence in the system with a single, interpretable number</li>
+          <li>Makes testing and usage smoother — users see a clear green/yellow/red signal</li>
+          <li>Can be customized with weighted checks for data freshness, row counts, null rates, and schema drift</li>
+        </ul>
+        <p>A simple idea with outsized impact on trust — and a pattern I'd argue every production data platform should have.</p>
+      </div>
+      <button class="blog-toggle">Read more ↓</button>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label">Let's talk</p>
+  <h2>Architecting something complex?</h2>
+  <p>
+    I'm open to senior AI architect, AI solutions architect, and AI transformation lead roles —
+    particularly within enterprise and federal environments in the DC/MD/VA corridor.
+  </p>
+  <div class="contact-actions">
+    <a href="https://www.linkedin.com/in/tunde-oluleye/" target="_blank" class="btn-primary">Connect on LinkedIn →</a>
+    <a href="mailto:bankole.bi@gmail.com" class="btn-ghost">Send an Email →</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-copy">© 2026 Tunde Oluleye. Built for impact.</span>
+  <div class="footer-links">
+    <a href="https://www.linkedin.com/in/tunde-oluleye/" target="_blank">LinkedIn</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#blog">Writing</a>
+  </div>
+</footer>
+
+<!-- MODAL: System Architecture -->
+<div class="modal-overlay" id="modal-system" onclick="closeModalOnOverlay(event, 'modal-system')">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div>
+        <div class="modal-title">CamGuardDB — System Architecture</div>
+        <div class="modal-subtitle">ATM network surveillance platform · SQL Server · Real-time monitoring</div>
+      </div>
+      <button class="modal-close" onclick="closeModal('modal-system')">✕</button>
+    </div>
+    <div class="mermaid" id="diag-system">
+graph TB
+    subgraph NET["🌐 ATM Network"]
+        ATM["ATM Device\n(IP · TerminalID · Brand)"]
+    end
+
+    subgraph APP["⚙️ CamGuard Application"]
+        API["CamGuard API / Agent"]
+    end
+
+    subgraph OPS["dbo — Operational Schema (Partitioned on LoadDate)"]
+        direction TB
+        AtmModels[("AtmModels\nLocation · IP · Region\nIsConnected · IsApproved")]
+        TxModels[("TransactionModels\nPAN · SessionId\nImage · NetworkId")]
+        JournalModels[("JournalModels\nSessionId · LogText\nDate_Created")]
+        AuthNums[("AuthNumModels\nSequenceNo · Amount")]
+        Alerts[("AlertsModels\nNetworkId · Message")]
+        Cash[("Cash\nAvailable · Presented\nRetracted · Replenished")]
+        Device[("Device\nDeviceID · Class · Status")]
+        Vendor[("Vendor\nBrand · TerminalID")]
+    end
+
+    subgraph DASH["dash — Analytics Schema (Read-Optimized)"]
+        dTx[("dash.TransactionModels")]
+        dJournal[("dash.JournalModels")]
+        dAuth[("dash.AuthNumModels")]
+    end
+
+    subgraph VIEWS["📊 Reporting Layer"]
+        v_rpa["v_rpa\nRPA Reconciliation\n(PAN · Amount · Journal · ATM)"]
+        v_atm["v_JournalByATM\nHealth by Terminal"]
+        v_failure["AtmFailureRate_inmem\nIn-Memory Failure KPI"]
+    end
+
+    ATM -->|"events"| API
+    API --> TxModels & JournalModels & AuthNums & Alerts & Cash & Device
+    API --> AtmModels
+
+    TxModels -->|"INSERT trigger"| dTx
+    JournalModels -->|"load SP"| dJournal
+    AuthNums -->|"load SP"| dAuth
+
+    dTx & dJournal & dAuth & AtmModels --> v_rpa
+    JournalModels & AtmModels --> v_atm
+    dTx --> v_failure
+
+    style NET fill:#1a1040,stroke:#6c63ff,color:#f0f0f5
+    style APP fill:#0d2137,stroke:#6c63ff,color:#f0f0f5
+    style OPS fill:#14141c,stroke:#444,color:#f0f0f5
+    style DASH fill:#12201a,stroke:#444,color:#f0f0f5
+    style VIEWS fill:#1a1a10,stroke:#444,color:#f0f0f5
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Pipeline Architecture -->
+<div class="modal-overlay" id="modal-pipeline" onclick="closeModalOnOverlay(event, 'modal-pipeline')">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div>
+        <div class="modal-title">CamGuardDB — Operational to Analytics Pipeline</div>
+        <div class="modal-subtitle">Dual-schema pattern · Trigger replication · Stored procedure ETL</div>
+      </div>
+      <button class="modal-close" onclick="closeModal('modal-pipeline')">✕</button>
+    </div>
+    <div class="mermaid" id="diag-pipeline">
+flowchart LR
+    subgraph SRC["📡 ATM Source Events"]
+        E1["Transaction\n(PAN · Image · Session)"]
+        E2["Journal Entry\n(Log · Session · NetworkId)"]
+        E3["Auth Number\n(Sequence · Amount)"]
+        E4["Cash Level\n(Available · Retracted)"]
+    end
+
+    subgraph LOAD["🔄 Load Layer\n(Stored Procedures)"]
+        SP1["load_transaction_model"]
+        SP2["load_journal_models"]
+        SP3["load_auth_num_models"]
+        SP4["load_cash"]
+    end
+
+    subgraph OPS["📥 dbo Operational\n(Partitioned on LoadDate · NCI Indexes)"]
+        T[("TransactionModels")]
+        J[("JournalModels\nWARM filegroup")]
+        A[("AuthNumModels")]
+        C[("Cash")]
+    end
+
+    subgraph REPLICATE["⚡ Replication"]
+        TR["INSERT Trigger\ntransaction_models_upsert"]
+    end
+
+    subgraph DASH["📊 dash Analytics\n(Read-Optimized · Reporting)"]
+        dT[("dash.TransactionModels\n+ImageKey column")]
+        dJ[("dash.JournalModels\n+Full Text Index")]
+        dA[("dash.AuthNumModels")]
+    end
+
+    subgraph CONSUME["🖥️ Consumers"]
+        R1["v_rpa\nRPA Reconciliation"]
+        R2["v_JournalByATM\nATM Health View"]
+        R3["v_JournalModelsErrorCode\nError Code Analysis"]
+        R4["Dashboard / Reports"]
+    end
+
+    E1 --> SP1 --> T --> TR --> dT
+    E2 --> SP2 --> J --> dJ
+    E3 --> SP3 --> A --> dA
+    E4 --> SP4 --> C
+
+    dT & dJ & dA --> R1
+    dJ --> R2 & R3
+    R1 & R2 & R3 --> R4
+
+    style SRC fill:#1a1040,stroke:#6c63ff,color:#f0f0f5
+    style LOAD fill:#0d2137,stroke:#6c63ff,color:#f0f0f5
+    style OPS fill:#14141c,stroke:#555,color:#f0f0f5
+    style REPLICATE fill:#2d1b10,stroke:#f59e0b,color:#f0f0f5
+    style DASH fill:#12201a,stroke:#555,color:#f0f0f5
+    style CONSUME fill:#1a1a10,stroke:#555,color:#f0f0f5
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Collateral Description Parser -->
+<div class="modal-overlay" id="modal-collateral" onclick="closeModalOnOverlay(event, 'modal-collateral')">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div>
+        <div class="modal-title">Collateral Description Parser — Pipeline Architecture</div>
+        <div class="modal-subtitle">Python · NLP · SmartyStreets API · SQL Server · Consulting project</div>
+      </div>
+      <button class="modal-close" onclick="closeModal('modal-collateral')">&#10005;</button>
+    </div>
+    <div class="mermaid" id="diag-collateral">
+flowchart TB
+    subgraph SRC["&#128451; Source Layer"]
+        DB[("DataTableRelatedToScrubbing\nRaw collateral descriptions\nLenderCode · LoanNumber · CollateralNumber")]
+        SW[("CollateralStopWords\nConfigurable domain stop words")]
+        ENV["config.env\nDB credentials · SmartyStreets API keys"]
+    end
+
+    subgraph NORM["&#129529; NLP Normalization (Shared)"]
+        N1["1. remove_dates\nStrip ISO, US & custom date formats\n(regex multi-pattern)"]
+        N2["2. remove_after_prefix\nStrip legal boilerplate\n(DOT DTD, Cross-Collat, Released, AOR...)"]
+        N3["3. remove_special_characters\nStrip @#$%^ etc."]
+        N4["4. remove_lead_chars\nStrip leading tokens (DOT)"]
+        N5["5. remove_stop_words\nDomain-specific removal\n(loaded from DB)"]
+    end
+
+    subgraph BRANCH["&#128256; Branch on Collateral Type"]
+        RE_IN["Type R — Real Estate"]
+        VH_IN["Type V — Vehicle"]
+    end
+
+    subgraph RE["&#127968; Real Estate Pipeline"]
+        RE1["address_transform\nusaddress NLP tagging\nSplit multi-address strings on pipe"]
+        RE2["Component extraction\nStreet · City · State · Zip"]
+        RE3[("CollateralStaging\nIntermediate parsed output")]
+        RE4["SmartyStreets API\nBatch validation (50/req)\nHTTP retry w/ backoff"]
+        RE5[("APIAddrStaging\nValidated addresses")]
+        RE6["MergeCollatAddr SP\nCOALESCE(API result, parsed)\nPrefers validated over extracted"]
+        RE7["Freeform pass\nget_freeform_addr — re-query\nrecords missing Zip"]
+        RE8["SmartyStreets API\n(freeform address format)"]
+        RE9[("APIAddrFreeFormStaging")]
+        RE10["MergeCollatAddrFreeForm SP\nUPDATE remaining gaps"]
+        OUT_RE[("CollateralMergedAddress\nFINAL: Street · City · State · Zip")]
+    end
+
+    subgraph VH["&#128663; Vehicle Pipeline"]
+        VH1["rename_nickname\nChevy&#8594;Chevrolet normalisation"]
+        VH2["extract_vin\n17-char regex + IOQ filter"]
+        VH3["vininfo decoder\nDecode Year + Make from VIN"]
+        VH4["extract_year / make / model\nRegex match vs Vehicles table"]
+        VH5["VIN reconciliation\nwinner_vin: VIN vs fallback VIN2"]
+        OUT_VH[("CollaterlVehicles\nFINAL: Year · Make · Model · VIN")]
+    end
+
+    ENV --> SRC
+    SW --> N5
+    DB --> N1 --> N2 --> N3 --> N4 --> N5
+    N5 --> BRANCH
+
+    RE_IN --> RE1 --> RE2 --> RE3
+    RE3 --> RE4 --> RE5 --> RE6 --> OUT_RE
+    OUT_RE --> RE7 --> RE8 --> RE9 --> RE10 --> OUT_RE
+
+    VH_IN --> VH1 --> VH2 --> VH3 --> VH4 --> VH5 --> OUT_VH
+
+    style SRC fill:#1a1040,stroke:#6c63ff,color:#f0f0f5
+    style NORM fill:#0d2137,stroke:#6c63ff,color:#f0f0f5
+    style BRANCH fill:#1a1a28,stroke:#555,color:#f0f0f5
+    style RE fill:#14141c,stroke:#444,color:#f0f0f5
+    style VH fill:#12201a,stroke:#444,color:#f0f0f5
+    </div>
+  </div>
+</div>
+
+<!-- Mermaid.js -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.6.1/mermaid.min.js"></script>
+<script>
+  mermaid.initialize({
+    startOnLoad: false,
+    theme: 'dark',
+    themeVariables: {
+      background: '#14141c',
+      primaryColor: '#6c63ff',
+      primaryTextColor: '#f0f0f5',
+      primaryBorderColor: '#444',
+      lineColor: '#8888a0',
+      secondaryColor: '#18181f',
+      tertiaryColor: '#1a1a28',
+      edgeLabelBackground: '#14141c',
+      clusterBkg: '#14141c',
+      titleColor: '#f0f0f5',
+      nodeTextColor: '#f0f0f5',
+    },
+    flowchart: { curve: 'basis', padding: 20 }
+  });
+
+  const modalDiagMap = {
+    'modal-system': 'diag-system',
+    'modal-pipeline': 'diag-pipeline',
+    'modal-collateral': 'diag-collateral'
+  };
+
+  function openModal(id) {
+    const overlay = document.getElementById(id);
+    overlay.classList.add('open');
+    const diagId = modalDiagMap[id];
+    const el = document.getElementById(diagId);
+    if (!el.dataset.rendered) {
+      mermaid.render('svg-' + diagId, el.textContent.trim()).then(({ svg }) => {
+        el.innerHTML = svg;
+        el.dataset.rendered = 'true';
+      });
+    }
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal(id) {
+    document.getElementById(id).classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function closeModalOnOverlay(e, id) {
+    if (e.target === e.currentTarget) closeModal(id);
+  }
+
+  function togglePost(card) {
+    const full = card.querySelector('.blog-full');
+    const btn = card.querySelector('.blog-toggle');
+    const isOpen = full.classList.contains('open');
+    full.classList.toggle('open');
+    btn.textContent = isOpen ? 'Read more ↓' : 'Collapse ↑';
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.modal-overlay.open').forEach(m => m.classList.remove('open'));
+      document.body.style.overflow = '';
+    }
+  });
+</script>
+
+</body>
+</html>
